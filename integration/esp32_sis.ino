@@ -1,6 +1,3 @@
-/* * DOSYA: esp32_audio_main.ino
- * GÖREV: Mikrofon, Hoparlör, LCD ve RGB yönetimi. OLED YOK.
- */
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
 #include <Adafruit_NeoPixel.h>
@@ -182,7 +179,6 @@ void kayitVeGonder_Streamed() {
 }
 
 // yapısına uygun, 1024 byte chunk okuyan ses fonksiyonu
-//
 void sesCal() {
   uint8_t sizeBuffer[4];
   

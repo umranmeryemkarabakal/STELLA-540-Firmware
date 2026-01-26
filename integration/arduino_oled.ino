@@ -1,8 +1,3 @@
-/* * DOSYA: arduino_face_controller.ino
- * GÖREV: Sadece OLED ekranı yönetir (Göz kırpma ve Konuşma Animasyonu)
- * KAYNAK: led_oled.ino dosyasından uyarlanmıştır.
- */
-
 #include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
@@ -57,7 +52,6 @@ void loop() {
   }
 }
 
-// --- FONKSİYONLAR (led_oled.ino dosyasından uyarlandı) ---
 
 void yuzCiz(bool kirp, Agiz agiz) {
   oled.clearDisplay();
@@ -82,7 +76,6 @@ void yuzCiz(bool kirp, Agiz agiz) {
   switch (agiz) {
     case KAPALI:
       // Hafif kavisli sevimli bir gülümseme (V şeklinde basit çizim)
-      // oled.drawArc her kütüphanede olmayabilir, o yüzden en güvenli yol budur:
       oled.drawLine(60, 40, 64, 43, SSD1306_WHITE); // Sol yanak - alt orta
       oled.drawLine(64, 43, 68, 40, SSD1306_WHITE); // Alt orta - sağ yanak
       break; 

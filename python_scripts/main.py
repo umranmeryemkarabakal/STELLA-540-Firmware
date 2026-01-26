@@ -122,7 +122,7 @@ def main():
             print("🤖 Cevap hazırlanıyor...")
             completion = client.chat.completions.create(
                 model="gpt-4o-mini",
-                messages=[{"role": "system", "content": "Sen Stella adında bir asistansın. Türkçe kısa cevap ver. Tek cümleyi, 5 kelimeyi geçme. Münkün olduğunca kısa ve öz konuş. Uzun cevap verirsen kızarım. Uzun cevap verdiğinde sistem bozuluyo o yüzden dikkat et. ÖNEMLİ!!!!!!!!"}, {"role": "user", "content": text}]
+                messages=[{"role": "system", "content": "Sen Stella adında bir asistansın. Münkün olduğunca kısa ve öz konuş."}, {"role": "user", "content": text}]
             )
             reply = completion.choices[0].message.content
             print(f"💬 STELLA: {reply}")
@@ -166,22 +166,16 @@ def main():
             ser_esp.write(b'A') 
             ser_esp.write(struct.pack("<I", data_len))
             
-            # BURASI DEĞİŞTİ: 2048 yerine 1024 yapıldı (Çalışan main.py yapısı)
             chunk_size = 1024 
             
             for i in range(0, data_len, chunk_size):
                 chunk = raw_data[i:i+chunk_size]
                 ser_esp.write(chunk)
-                # İhtiyaç olursa buffer taşmasını önlemek için çok kısa bir bekleme (opsiyonel)
                 # time.sleep(0.001) 
                 time.sleep((chunk_size / 32000.0) * 0.70)
             
             print("✅ Ses verisi bitti.")
-            
-            # Ses verisi bitti ama ESP32 hala çalıyor olabilir (Buffer farkı).
-            # Tam senkronizasyon için yaklaşık ses süresi kadar bekleyelim veya
-            # Python gönderimi bitirince Arduino'yu susturalım (hafif erken susabilir, sorun değil).
-            
+                       
             print("✅ Ses verisi bitti.")
             
             # Sesin fiziksel çalma süresi kadar bekle (Opsiyonel ama daha doğal durur)

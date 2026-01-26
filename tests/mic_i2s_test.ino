@@ -32,7 +32,7 @@ void setupI2S() {
 
   esp_err_t err = i2s_driver_install(I2S_NUM_0, &i2s_config, 0, NULL);
   if (err != ESP_OK) {
-    while (1); // hata varsa burada takıl
+    while (1); 
   }
 
   err = i2s_set_pin(I2S_NUM_0, &pin_config);
