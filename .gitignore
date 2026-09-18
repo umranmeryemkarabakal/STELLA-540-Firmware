@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.env
+
+# Arduino derleme çıktıları
+build/
+*.bin
+*.elf
+
+# Ses çıktıları
+*.wav
+*.mp3
+
+# Editör ve işletim sistemi
+.vscode/
+.DS_Store
+Thumbs.db
